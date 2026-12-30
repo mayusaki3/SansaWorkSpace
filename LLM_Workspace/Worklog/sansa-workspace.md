@@ -62,6 +62,7 @@
 - AV-01はOSCを利用し、事前定義色の切替と任意RGB値による色指定を順番に検証する（C案採用）。外部PCからアバターパラメーターを制御し、Animator経由でタブレット画面のマテリアル表示を変更する構成を検証対象とする。合格基準は AV-01-01（指定した表示状態への切替）、AV-01-02（指定したRGB値の反映）、AV-01-03（連続した表示変更）、AV-01-04（専用ワールドギミック不要）とする。他者への同期はAV-02で確認する。検証環境、具体的な設定、測定方法は準備工程で確認する。未実施。
 - AV-01-E01は既存のアバター制作環境から分離した新規検証専用プロジェクトを使用する（B案採用）。Windows 11、Unity 2022.3.22f1、VRChat Creator Companion、VRChat SDK - Avatars、OSC、PC版VRChatを対象とし、プロジェクト名は SansaWorkSpace-AvatarProbe とする。検証用モデルは既存のものを流用可能とするが、既存Animator・Expression Parametersの干渉を避ける。配信サーバーは不要。2026-12-30 (JST) 利用者提出スクリーンショット3点（04:19:46、04:20:31、04:21:13）により、SansaWorkSpace-AvatarProbeの起動、Unity 2022.3.22f1、VRChat SDK - Avatars/Baseの導入、Consoleのエラー0件、SDK Control PanelのAuthentication画面表示を確認し、AV-01-E01をPASSとする。SDKへのログイン・アバター登録、実機動作は未確認。プロジェクトの実保存先・SDKの個別バージョンは画像からは未確認。
 - AV-01-E02はVRChat SDK公式サンプル Avatar Dynamics Robot Avatar PC を使用。2026-12-30 (JST) 利用者提出スクリーンショット（05:00:05）から、サンプルシーンの表示、Hierarchy上の Tutorial_Robot_Avatar_Dynamics_Demo_v1、VRC Avatar Descriptor、Humanoid、Consoleエラー0件を確認しPASSとする。シーンは未保存の変更あり（*表示）。アバターのアップロード・実機動作は未確認。次はAV-01-E03のタブレット表示設定を行う。
+- AV-01-E03の板オブジェクト作成手順（AV-01-AvatarProbeシーン、アバター子オブジェクトTabletProbe、薄型Cube、Box Collider削除）について利用者からOKの回答あり。スクリーンショットによる独立確認は未実施。次は表示色変更用マテリアルの設定を行う。
 
 - 共通タブレットに必要な機能を追加・組み合わせる構成を基本とし、用途別の構成済みプリセットも提供する（C案採用）。PCウィンドウ表示・操作以外の機能も対象とする。作業用、運営用、設備操作用等の構成は例であり、初版の詳細な提供機能・プリセット構成は未確定。
 
