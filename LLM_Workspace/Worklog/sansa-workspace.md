@@ -67,6 +67,7 @@
 - Unity検証プロジェクトを同一リポジトリの develop / verification/vrchat/SansaWorkSpace-AvatarProbe/ に登録する方針を採用（2027-01-01 利用者承認）。製品用src/と分離する。Assets（再配布可能なもの、.meta含む）、ProjectSettings、依存定義・ロックファイルを管理し、生成物・ローカル設定・復元可能なVRChat SDK本体を原則除外する。公式サンプルの再配布条件を登録前に確認する。バックアップ、管理対象審査、登録、クリーン環境での復元確認の順で進める。現時点でUnityプロジェクトは未登録。
 - AV-01-GIT-01: 2027-01-01 利用者提出Robocopyログでバックアップ成功を確認（終了コード1、1,439ファイルコピー、失敗・不一致0、43.34 MB表示）。元プロジェクト D:\WORKPLACE\M1SH\DEV\Verification\SansaWorkSpace\SansaWorkSpace-AvatarProbe、バックアップ D:\WORKPLACE\M1SH\DEV\Backups\SansaWorkSpace\AV-01-GIT-01\20270101-165757-716。ファイル単位のハッシュ比較・復元は未実施。Assets配下にTabletProbe_White.anim・TabletProbeMaterial.matが確認できる一方、PCサンプルシーンはPackages/com.vrchat.avatars/Samples/Dynamics/Robot Avatar/配下に存在し、Assets配下の検証シーンはログで確認できない。AV-01-GIT-02ではシーンの保存状況、サンプルのLicense.txt、VPM依存定義とPackages/.gitignoreを確認する。SDK除外による検証状態消失を防ぐ。
 - AV-01-GIT-02（確認結果）: 利用者提出ログによりAssets配下の.unityファイルなし、Packages/.gitignoreが /*/ と !com.vrchat.core.*/ の2規則、VPM依存・ロックは com.vrchat.avatars/base 3.6.1、com.vrchat.core.vpm-resolver 0.1.29 であることを確認。Robot AvatarのLicense.txtは2022-02-24版Distro License。公式Materials License Agreement 2.4では無償・VRChat内用途限定に加え受領者の条件同意等が必要で、無条件のOSS配布ではない。公式VPM source-control文書はSDK本体の除外、Resolverの登録を推奨。参照: https://hello.vrchat.com/legal/sdk および https://vcc.docs.vrchat.com/vpm/source-control/ 。検証用シーンがSDK除外で失われるリスクが確認されたため、サンプル由来シーンの保存・公開方法を決定してから登録する。SDK更新やGitHubへのUnityファイル登録は未実施。
+- AV-01-GIT-02: 利用者はB案（VPMで公式SDK・サンプルを復元し、独自Editor拡張で検証シーンをローカル生成）を承認。SDK本体・公式サンプル・サンプル由来の生成シーンは公開Git管理対象外とし、復元用Resolver、依存定義・ロック、独自アセットおよび生成処理を管理する。生成先候補 Assets/SansaWorkSpace/Generated/、生成処理候補 Assets/SansaWorkSpace/Editor/AvatarProbeSetup.cs。現行の手動検証成果は既存バックアップに保持する。生成処理の詳細要件・設計・テストは未確定、実装は未着手。
 
 - 共通タブレットに必要な機能を追加・組み合わせる構成を基本とし、用途別の構成済みプリセットも提供する（C案採用）。PCウィンドウ表示・操作以外の機能も対象とする。作業用、運営用、設備操作用等の構成は例であり、初版の詳細な提供機能・プリセット構成は未確定。
 
@@ -87,7 +88,7 @@
 
 ## 次工程
 
-- 要件定義: タブレットの割り当て、表示共有、操作権限、コピー＆ペースト、投影などの未確定事項を順に確認する。次はアバターギミック版の最優先技術検証（既存ワールドでの追加導入不要の画面共有）の第1段階の静止画共有に先立つ AV-01（外部PCからの単純な表示変更）の検証用Unity・VRChat SDK環境の準備（AV-01-E01）はPASS。AV-01-E02（検証用アバター準備）もPASS。AV-01-E03-A/B（板作成・マテリアル設定）は利用者報告により完了。Unity検証プロジェクトのGit管理準備 AV-01-GIT-01（現保存先確認・バックアップ）はログ上PASS。次はAV-01-GIT-02（管理対象・再配布条件・検証シーン保存先の確認）を行う。登録・復元確認後、AV-01-E03-C（Animation設定）を再開し、確定した検証方式と合格基準に沿って具体的な設定・測定手順を確認する。本人向けPC作業や入力操作等の検証は後続とする。AV-02以降の検証方式・判定基準の詳細は未確定。Project Sansa掲載準備として公開用README（日英）を整備し main へマージ済み。利用者の確認を得て要件定義を再開した。READMEは現時点の構想・目標を紹介するもので、正式要件の確定や実装完了を意味しない。
+- 要件定義: タブレットの割り当て、表示共有、操作権限、コピー＆ペースト、投影などの未確定事項を順に確認する。次はアバターギミック版の最優先技術検証（既存ワールドでの追加導入不要の画面共有）の第1段階の静止画共有に先立つ AV-01（外部PCからの単純な表示変更）の検証用Unity・VRChat SDK環境の準備（AV-01-E01）はPASS。AV-01-E02（検証用アバター準備）もPASS。AV-01-E03-A/B（板作成・マテリアル設定）は利用者報告により完了。Unity検証プロジェクトのGit管理準備 AV-01-GIT-01（現保存先確認・バックアップ）はログ上PASS。AV-01-GIT-02の管理方式はB案で確定。次は検証環境自動生成処理の要件定義を行い、その後設計・テスト仕様・実装・Git登録・復元確認を順に行う。登録・復元確認後、AV-01-E03-C（Animation設定）を再開し、確定した検証方式と合格基準に沿って具体的な設定・測定手順を確認する。本人向けPC作業や入力操作等の検証は後続とする。AV-02以降の検証方式・判定基準の詳細は未確定。Project Sansa掲載準備として公開用README（日英）を整備し main へマージ済み。利用者の確認を得て要件定義を再開した。READMEは現時点の構想・目標を紹介するもので、正式要件の確定や実装完了を意味しない。
 - 要件確定後、対応するHLDocS document_type別仕様・テンプレート・生成プロンプトを最新正本から取得し、正式な要件定義書を作成する。
 - 技術検証は要件を実現する手段の評価として実施し、構成・目的・判定基準を先に定義する。結果により手段を見直す場合は利用者の判断を得る。
 - 設計、テスト仕様（テスト番号付き、単体テストカバレッジ100%）、実装の順に進行する。
