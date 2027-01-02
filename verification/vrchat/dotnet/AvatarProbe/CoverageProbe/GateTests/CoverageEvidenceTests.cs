@@ -285,5 +285,28 @@ namespace SansaWorkSpace.AvatarProbe.CoverageProbe.GateTests
                 Is.EqualTo(CoverageVerdictCode.Pass));
         }
 
+        /// <summary>COV-005: rootless XML is rejected by the XML reader/loader.</summary>
+        [TestCase("<!-- no root -->")]
+        [TestCase("<?xml version=\"1.0\"?>")]
+        [Category("COV-Gate")]
+        public void COV_005_RootlessTrx(string trx)
+        {
+            Assert.That(Evaluate(trx: trx).Code,
+                Is.EqualTo(CoverageVerdictCode.InvalidTestEvidence));
+        }
+
+        /// <summary>COV-005: an expected source with no classes or methods has no measurement.</summary>
+        [TestCase(false), TestCase(true)]
+        [Category("COV-Gate")]
+        public void COV_005_SourceHasNoPoints(bool emptyClass)
+        {
+            var fixture = Fixture();
+            fixture[Module]![Source] = emptyClass
+                ? new JsonObject { ["Example.Probe"] = new JsonObject() }
+                : new JsonObject();
+            Assert.That(Evaluate(coverage: fixture.ToJsonString()).Code,
+                Is.EqualTo(CoverageVerdictCode.InvalidCoverageEvidence));
+        }
+
     }
 }
