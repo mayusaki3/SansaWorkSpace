@@ -212,5 +212,78 @@ namespace SansaWorkSpace.AvatarProbe.CoverageProbe.GateTests
             Assert.That(Evaluate(coverage: fixture.ToJsonString()).Code,
                 Is.EqualTo(CoverageVerdictCode.TargetMismatch));
         }
+        /// <summary>COV-005: counters and report structure must be complete and numeric.</summary>
+        [TestCase("total=\"1\"", "total=\"bad\"")]
+        [TestCase("total=\"1\"", "total=\"-1\"")]
+        [TestCase("total=\"1\"", "")]
+        [TestCase("<Results>", "<OtherResults>")]
+        [Category("COV-Gate")]
+        public void COV_005_InvalidCountersOrStructure(string from, string to)
+        {
+            Assert.That(Evaluate(trx: ValidTrx.Replace(from, to)).Code,
+                Is.EqualTo(CoverageVerdictCode.InvalidTestEvidence));
+        }
+
+        /// <summary>COV-005: a normal-looking total cannot hide a nonpassing counter.</summary>
+        [TestCase("executed=\"1\"", "executed=\"0\"")]
+        [TestCase("passed=\"1\"", "passed=\"0\"")]
+        [TestCase("failed=\"0\"", "failed=\"1\"")]
+        [TestCase("error=\"0\"", "error=\"1\"")]
+        [TestCase("aborted=\"0\"", "aborted=\"1\"")]
+        [TestCase("inconclusive=\"0\"", "inconclusive=\"1\"")]
+        [TestCase("notExecuted=\"0\"", "notExecuted=\"1\"")]
+        [TestCase("outcome=\"Completed\"", "outcome=\"Failed\"")]
+        [Category("COV-Gate")]
+        public void COV_005_NonPassingCounters(string from, string to)
+        {
+            Assert.That(Evaluate(trx: ValidTrx.Replace(from, to)).Code,
+                Is.EqualTo(CoverageVerdictCode.TestNotPassed));
+        }
+
+        /// <summary>COV-005: invalid nested coverage evidence cannot be treated as empty success.</summary>
+        [TestCase("\"11\": 1", "\"11\": -1")]
+        [TestCase("\"11\": 1", "\"11\": \"1\"")]
+        [TestCase("\"11\": 1", "\"0\": 1")]
+        [TestCase("\"11\": 1", "\"bad\": 1")]
+        [TestCase("\"11\": 1", "\"10\": 1")]
+        [TestCase("\"Branches\": []", "\"Branches\": {}")]
+        [TestCase("\"Branches\": []", "\"Branches\": [{\"Line\": 20}]")]
+        [TestCase("\"Branches\": []", "\"Other\": []")]
+        [Category("COV-Gate")]
+        public void COV_005_InvalidNestedCoverage(string from, string to)
+        {
+            Assert.That(Evaluate(coverage: ValidCoverage.Replace(from, to)).Code,
+                Is.EqualTo(CoverageVerdictCode.InvalidCoverageEvidence));
+        }
+
+        /// <summary>COV-005: branchless aggregate cannot certify this branched target.</summary>
+        [Test, Category("COV-Gate")]
+        public void COV_005_NoBranchPoints()
+        {
+            var fixture = Fixture();
+            fixture[Module]![Source]!["Example.Probe"]!
+                ["System.Int32 Example.Probe::Choose(System.Boolean)"]!["Branches"] = new JsonArray();
+            Assert.That(Evaluate(coverage: fixture.ToJsonString()).Code,
+                Is.EqualTo(CoverageVerdictCode.InvalidCoverageEvidence));
+        }
+
+        /// <summary>COV-006: empty and duplicated expectations do not establish target identity.</summary>
+        [Test, Category("COV-Gate")]
+        public void COV_006_InvalidExpectedSourceSets()
+        {
+            Assert.That(Evaluate(sources: System.Array.Empty<string>()).Code,
+                Is.EqualTo(CoverageVerdictCode.TargetMismatch));
+            Assert.That(Evaluate(sources: new[] { Source, Source }).Code,
+                Is.EqualTo(CoverageVerdictCode.TargetMismatch));
+        }
+
+        /// <summary>COV-006: report and inventory may differ only in slash direction.</summary>
+        [Test, Category("COV-Gate")]
+        public void COV_006_SlashNormalization()
+        {
+            Assert.That(Evaluate(sources: new[] { Source.Replace('/', '\\') }).Code,
+                Is.EqualTo(CoverageVerdictCode.Pass));
+        }
+
     }
 }
