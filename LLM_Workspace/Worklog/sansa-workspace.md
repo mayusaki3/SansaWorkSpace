@@ -164,6 +164,7 @@
 - 次はAV-01-GIT-03-T3としてGit管理下のプロジェクトで依存SDK復元・テスト環境を整備する。先行テストのCore参照先が未実装のため、Unity Editor起動前にVPM CLIの利用可否を確認し、利用可能なら公式の vpm resolve project によるロック済み依存復元を試みる。SDK更新は行わない。参照: https://vcc.docs.vrchat.com/vpm/cli/ 。SDK復元・生成本体のコンパイル・テスト実行・100%カバレッジ判定と独立環境でのGEN-I-009は未実施。
 - AV-01-GIT-03-T3-A: 利用者提出ログでdevelop HEAD=43e064346457fdb700b4ab1c1634b8292b3bd890へfast-forward成功。VPM CLIがコマンドとして検出できずPENDING。復元処理は未実行。公式CLI文書の前提は.NET 8 SDK、導入コマンドは dotnet tool install --global vrchat.vpm.cli。次はT3-A-R1として.NET 8 SDK/ランタイムと既存グローバルツールを確認し、必要ならユーザー環境に公式CLIを新規導入する。既存ツールの更新やSDKの更新は行わない。
 - AV-01-GIT-03-T3-A-R1: 利用者ログで.NET SDK 10.0.401のみ、Microsoft.NETCore.App 8.0.31/8.0.34を含む.NETランタイム導入済み、グローバルツールなしを確認。.NET 8 SDKの前提チェックでPENDING、CLI導入は未実施。T3-A-R2は既存.NET 10 SDKと.NET 8ランタイムによるCLI導入・起動の成立性を確認する。公式CLI文書は.NET 8 SDKを記載するが、NuGetの安定版VRChat.VPM.CLI 0.1.28はnet8.0対象で、dotnet tool installは対象フレームワーク指定が可能。新規.NET SDK追加を先行せず、CLI 0.1.28に固定して試行する。CLIとUnity内Resolverは別コンポーネントであり、SDK/Resolverの変更は許可しない。参照: https://www.nuget.org/packages/VRChat.VPM.CLI/0.1.28 および https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-install 。
+- AV-01-GIT-03-T3-A-R2: 利用者提出ログで既存.NET SDK 10.0.401からVRChat.VPM.CLI 0.1.28（net8.0）のグローバル導入に成功、ツール一覧および vpm --help の正常実行、最終PASSを確認。追加.NET SDK導入なしでCLI実行可能と判定。次はT3-A-R3として指定済みSDK/Resolverバージョンの復元、サンプルの存在、VPMマニフェスト・Git管理状態を確認する。SDK復元は未実施。
 
 ## HLDocS 共通仕様成立判定証跡
 
