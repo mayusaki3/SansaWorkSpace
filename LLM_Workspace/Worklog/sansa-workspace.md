@@ -162,6 +162,7 @@
 - AV-01-GIT-03-T2-C: 利用者提出ログでHEAD=3ce0bef9、承認済み84ファイルのSHA-256再照合、ステージング対象84件（Assets 10、Packages 50、ProjectSettings 24）、全件新規追加かつ許可対象のみを確認しPASS。58件のLF→CRLF警告あり。ログ末尾はページャー表示途中で最終PASS行なし、主要判定と追加一覧は確認済み。改行設定は変更していない。
 - AV-01-GIT-03-T2-D: 利用者提出ログで84ファイル新規追加、4,816行追加、developへコミット・プッシュ成功、ローカル/リモートHEAD=28dacd11d1f172b07bcf219b8861d6494a7fd1f4、作業ツリー変更なし、最終PASSを確認。GitHub developからvpm-manifest.jsonを取得し、Avatars/Base 3.6.1とResolver 0.1.29のロックを再確認。mainへのマージは行っていない。基礎ファイルのGit登録完了。
 - 次はAV-01-GIT-03-T3としてGit管理下のプロジェクトで依存SDK復元・テスト環境を整備する。先行テストのCore参照先が未実装のため、Unity Editor起動前にVPM CLIの利用可否を確認し、利用可能なら公式の vpm resolve project によるロック済み依存復元を試みる。SDK更新は行わない。参照: https://vcc.docs.vrchat.com/vpm/cli/ 。SDK復元・生成本体のコンパイル・テスト実行・100%カバレッジ判定と独立環境でのGEN-I-009は未実施。
+- AV-01-GIT-03-T3-A: 利用者提出ログでdevelop HEAD=43e064346457fdb700b4ab1c1634b8292b3bd890へfast-forward成功。VPM CLIがコマンドとして検出できずPENDING。復元処理は未実行。公式CLI文書の前提は.NET 8 SDK、導入コマンドは dotnet tool install --global vrchat.vpm.cli。次はT3-A-R1として.NET 8 SDK/ランタイムと既存グローバルツールを確認し、必要ならユーザー環境に公式CLIを新規導入する。既存ツールの更新やSDKの更新は行わない。
 
 ## HLDocS 共通仕様成立判定証跡
 
