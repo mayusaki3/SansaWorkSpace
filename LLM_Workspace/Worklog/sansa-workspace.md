@@ -92,14 +92,14 @@
 
 ## 次工程
 
-- 要件定義: タブレットの割り当て、表示共有、操作権限、コピー＆ペースト、投影などの未確定事項を順に確認する。次はアバターギミック版の最優先技術検証（既存ワールドでの追加導入不要の画面共有）の第1段階の静止画共有に先立つ AV-01（外部PCからの単純な表示変更）の検証用Unity・VRChat SDK環境の準備（AV-01-E01）はPASS。AV-01-E02（検証用アバター準備）もPASS。AV-01-E03-A/B（板作成・マテリアル設定）は利用者報告により完了。Unity検証プロジェクトのGit管理準備 AV-01-GIT-01（現保存先確認・バックアップ）はログ上PASS。AV-01-GIT-02の管理方式はB案で確定。AV-01-GIT-03-Rの実行方式C案を確定。AV-01-GIT-03-Dの再生成方式C案を確定。AV-01-GIT-03-D2の検証項目別プロファイル方式C案を確定。AV-01-GIT-03-D3初回生成詳細設計を承認済み。AV-01-GIT-03-Tテストケース案を本Worklogに記録し承認待ち。承認後はテストコード作成、実装、Git登録、復元確認の順で進める。登録・復元確認後、AV-01-E03-C（Animation設定）を再開し、確定した検証方式と合格基準に沿って具体的な設定・測定手順を確認する。本人向けPC作業や入力操作等の検証は後続とする。AV-02以降の検証方式・判定基準の詳細は未確定。Project Sansa掲載準備として公開用README（日英）を整備し main へマージ済み。利用者の確認を得て要件定義を再開した。READMEは現時点の構想・目標を紹介するもので、正式要件の確定や実装完了を意味しない。
+- 要件定義: タブレットの割り当て、表示共有、操作権限、コピー＆ペースト、投影などの未確定事項を順に確認する。次はアバターギミック版の最優先技術検証（既存ワールドでの追加導入不要の画面共有）の第1段階の静止画共有に先立つ AV-01（外部PCからの単純な表示変更）の検証用Unity・VRChat SDK環境の準備（AV-01-E01）はPASS。AV-01-E02（検証用アバター準備）もPASS。AV-01-E03-A/B（板作成・マテリアル設定）は利用者報告により完了。Unity検証プロジェクトのGit管理準備 AV-01-GIT-01（現保存先確認・バックアップ）はログ上PASS。AV-01-GIT-02の管理方式はB案で確定。AV-01-GIT-03-Rの実行方式C案を確定。AV-01-GIT-03-Dの再生成方式C案を確定。AV-01-GIT-03-D2の検証項目別プロファイル方式C案を確定。AV-01-GIT-03-D3初回生成詳細設計を承認済み。AV-01-GIT-03-Tテストケースを利用者承認済み。先行テストコード（GEN-U-001〜014、GEN-I-001のシーン読込・GEN-I-002の構造検査）を登録。次はテストコードレビュー・実行環境構築および生成機能実装、Unityプロジェクト登録、復元確認の順で進める。登録・復元確認後、AV-01-E03-C（Animation設定）を再開し、確定した検証方式と合格基準に沿って具体的な設定・測定手順を確認する。本人向けPC作業や入力操作等の検証は後続とする。AV-02以降の検証方式・判定基準の詳細は未確定。Project Sansa掲載準備として公開用README（日英）を整備し main へマージ済み。利用者の確認を得て要件定義を再開した。READMEは現時点の構想・目標を紹介するもので、正式要件の確定や実装完了を意味しない。
 - 要件確定後、対応するHLDocS document_type別仕様・テンプレート・生成プロンプトを最新正本から取得し、正式な要件定義書を作成する。
 - 技術検証は要件を実現する手段の評価として実施し、構成・目的・判定基準を先に定義する。結果により手段を見直す場合は利用者の判断を得る。
 - 設計、テスト仕様（テスト番号付き、単体テストカバレッジ100%）、実装の順に進行する。
 
 ## AV-01-GIT-03-T 検証環境自動生成テスト計画案
 
-状態: 提案・承認待ち。正式なHLDocSテスト仕様書ではない。テストコード・実装・実行は未実施。対象は初回AV01の生成のみ。GEN-REQ-005/009の後続機能は対象外（拡張可能性を確認する）。
+状態: 利用者承認済み（2027-01-02）。正式なHLDocSテスト仕様書ではない。単体テストコードと一部の結合テストコードを先行登録。実装・テスト実行は未実施。対象は初回AV01の生成のみ。GEN-REQ-005/009の後続機能は対象外（拡張可能性を確認する）。
 
 ### 単体テスト（Unity依存のない判断・進行ロジックを分離、外部処理はテストダブルを用いる）
 
@@ -138,6 +138,17 @@
 判定: 全テストPASS、単体テスト対象のカバレッジ100%必須。Unity Code Coverage（2022.3対応版1.2.4は候補）で計測環境を確認し、分岐等の計測対応範囲も確認する。分岐は正常/異常双方のケースで網羅する。テスト・外部SDK・Unity本体は自作コードの計測母集団とは区別し、未計測の自作処理をPASS扱いしない。結合テストの結果を単体カバレッジに合算しない。再現性はシーン構造・プロパティ・参照関係の同等性で判定し、生成GUIDのバイト一致は要求しない。テストの詳細・追加ケースは実装前に確定し、必要時追記する。
 
 参照: https://docs.unity3d.com/ja/2022.3/Manual/com.unity.testtools.codecoverage.html
+
+### テストコード先行登録（AV-01-GIT-03-T1）
+
+格納先: verification/vrchat/SansaWorkSpace-AvatarProbe/Assets/SansaWorkSpace/Tests/Editor/
+
+- GenerationCoordinatorTests.cs: GEN-U-001〜014に対応したNUnitテスト・テストダブル（パラメータ化あり）。
+- GeneratedSceneTests.cs: GEN-I-001の生成シーン読込・参照確認（アバターと欠落スクリプト検査）、GEN-I-002の構造・プロパティ検査。GEN-I-003〜010およびGEN-I-001の実際の生成操作・全参照確認は承認済み計画に基づき実環境で実施する。必要に応じて追加の自動化を先行整備する。
+- SansaWorkSpace.AvatarProbe.Tests.Editor.asmdef: Editor用テストアセンブリ。生成機能側の SansaWorkSpace.AvatarProbe.Core はまだ存在しないため、現時点でコンパイル・テスト実行可能とは扱わない。
+- テストカテゴリ AvatarProbeUnit / AvatarProbeIntegration を分離する。
+- テスト用API契約（実装未作成）: namespace SansaWorkSpace.AvatarProbe.Core。GenerationRequest(string profileId, bool regenerate) は ProfileId/Regenerate を保持。GenerationRequestParser.FromEditor(string,bool) と FromArguments(string[]) で正規化。バッチ解析対象はUnity自身の引数を除く生成用引数（--profile AV01、任意の --regenerate）。未知・重複・欠落・不正プロファイルをArgumentExceptionで拒否。GenerationCoordinator(IGenerationBackend).Run(GenerationRequest) が GenerationResult（Code, OutputPath, BackupPath, Error）を返す。GenerationCode は Success, InvalidRequest, PreflightFailed, AlreadyExists, BackupFailed, GenerationFailed, ValidationFailed, CommitFailed, RollbackFailed。IGenerationBackend の契約はテストのFakeBackendを参照。処理失敗時はInvalidOperationException等を想定。Reportで結果を1回通知する。物理的なパス・競合・依存の検査は実バックエンドでも検証する。
+- 生成本体は未作成。SDKおよびUnityプロジェクトのコピーは未登録。テストコードは未コンパイル・未実行であり、合格数およびカバレッジは未測定。
 
 ## HLDocS 共通仕様成立判定証跡
 

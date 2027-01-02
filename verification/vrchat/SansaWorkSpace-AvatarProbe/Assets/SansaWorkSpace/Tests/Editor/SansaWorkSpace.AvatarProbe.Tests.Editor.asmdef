@@ -1,0 +1,13 @@
+{
+  "name": "SansaWorkSpace.AvatarProbe.Tests.Editor",
+  "references": [
+    "SansaWorkSpace.AvatarProbe.Core"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}
