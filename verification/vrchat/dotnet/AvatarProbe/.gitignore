@@ -1,0 +1,9 @@
+# Build outputs, caches and disposable reports. Keep NuGet packages.lock.json.
+bin/
+obj/
+.vs/
+TestResults/
+coverage.json
+coverage.*.json
+coverage.*.xml
+*.user
