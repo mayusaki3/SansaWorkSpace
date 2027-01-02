@@ -156,7 +156,8 @@
 - プロジェクト直下.gitignoreとPackages/.gitignoreを登録。SDK本体、GeneratedとGenerated.meta、Unityキャッシュ・ローカル設定・テスト結果を除外し、公式VPMのResolver例外規則を維持する。
 - 隔離Git環境でgit check-ignoreを16項目確認（除外8、管理候補8）し全PASS。Windows実リポジトリのGEN-I-008および復元試験は未実施。
 - AV-01-GIT-03-T2-A利用者ログ: ブランチdevelopチェックでエラーが出たが、PowerShellへの逐次貼付により後続処理が続いた。ローカルHEAD=5b38ac4a27fad1f8e3f249afd867eab876478239、origin/developはbcf80f9まで取得済み。8対象のコピーは成功、Unity 2022.3.22f1確認、git statusは?? verification/。正しいブランチで作業していないためT2-Aは未合格。コピー済みファイルを削除・移動・コミットせず、developへの安全な切替・fast-forward後にバックアップとの一致と状態を再確認する。
-- 次は利用者のWindows環境でGitHub取得先に検証用Unityプロジェクトの基礎ファイルを準備する。元バックアップを変更せず、SDKの復元可能性、ProjectSettingsの公開適否、Resolverの内容を確認する。まだ実ファイルを登録しない。生成本体が未作成のためコンパイル・テスト実行・100%カバレッジ判定は未実施。
+- AV-01-GIT-03-T2-A-R1: 利用者提出ログで main からローカル develop を作成・origin/develop追跡設定、HEAD=5c536914fbb6292a6bd206fec1c718599cafd693、必須12項目PASS、コピー8対象が未追跡状態で保持されていることを確認。ブランチ修正PASS。T2-Aのコピー内容の一致と公開適否は未確認。次はT2-B（バックアップとのファイル単位SHA-256照合、公開候補の設定確認）を行う。
+- Windows環境の基礎ファイル準備とブランチ修正は完了。元バックアップを変更せず、ファイル一致、SDKの復元可能性、ProjectSettingsの公開適否、Resolverの内容を確認する。まだ実ファイルを登録しない。生成本体が未作成のためコンパイル・テスト実行・100%カバレッジ判定は未実施。
 
 ## HLDocS 共通仕様成立判定証跡
 
