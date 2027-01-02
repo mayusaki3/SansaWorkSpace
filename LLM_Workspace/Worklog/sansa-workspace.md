@@ -158,7 +158,8 @@
 - AV-01-GIT-03-T2-A利用者ログ: ブランチdevelopチェックでエラーが出たが、PowerShellへの逐次貼付により後続処理が続いた。ローカルHEAD=5b38ac4a27fad1f8e3f249afd867eab876478239、origin/developはbcf80f9まで取得済み。8対象のコピーは成功、Unity 2022.3.22f1確認、git statusは?? verification/。正しいブランチで作業していないためT2-Aは未合格。コピー済みファイルを削除・移動・コミットせず、developへの安全な切替・fast-forward後にバックアップとの一致と状態を再確認する。
 - AV-01-GIT-03-T2-A-R1: 利用者提出ログで main からローカル develop を作成・origin/develop追跡設定、HEAD=5c536914fbb6292a6bd206fec1c718599cafd693、必須12項目PASS、コピー8対象が未追跡状態で保持されていることを確認。ブランチ修正PASS。T2-Aのコピー内容の一致と公開適否は未確認。次はT2-B（バックアップとのファイル単位SHA-256照合、公開候補の設定確認）を行う。
 - AV-01-GIT-03-T2-B: 利用者ログでコピー対象8項目計84ファイルのSHA-256一致（XR 8、XR.meta 1、SansaWorkSpace.meta 1、依存定義/ロック各1計3、Resolver 47、ProjectSettings 24）、Resolver 0.1.29を確認（B-01/B-02 PASS）。B-03ではPackageManagerSettings.asset 1行、ProjectSettings.asset 4行、UnityConnectSettings.asset 4行の計9行を公開適否確認候補として検出。設定値は未確認。検出自体は異常と扱わず、キーと値の分類のみを追加確認する。Git登録は未実施。
-- Windows環境の基礎ファイル準備とブランチ修正は完了。元バックアップを変更せず、ファイル一致、SDKの復元可能性、ProjectSettingsの公開適否、Resolverの内容を確認する。まだ実ファイルを登録しない。生成本体が未作成のためコンパイル・テスト実行・100%カバレッジ判定は未実施。
+- AV-01-GIT-03-T2-B-03-R1: 利用者提出ログで9候補を分類。ps4NPTitleSecret、metroCertificatePassword、cloudProjectId、organizationId の4項目はEMPTY。PackageManagerSettings.assetのm_Url、およびUnityConnectSettings.assetのm_EventOldUrl、m_EventUrl（2行）、m_ConfigUrlの5項目はUNITY_URL_CANDIDATE（Unityドメイン、ユーザー情報・クエリ・フラグメントなしの分類）。検出候補に非空の秘密情報・ローカルパスは報告されなかった。B-03の候補分類PASS。ただし検索・分類による限定的な確認であり、全ファイルの秘密情報不存在やURLの正当性を保証しない。
+- Windows環境の基礎ファイル準備、ブランチ修正、SHA-256照合、設定候補分類は完了。次はAV-01-GIT-03-T2-Cとして承認済み8対象のみをローカルでステージングし、84ファイルの追加と対象外ファイルの混入がないことを確認する。コミット・プッシュは確認後に行う。SDK復元、生成本体のコンパイル・テスト実行・100%カバレッジ判定は未実施。
 
 ## HLDocS 共通仕様成立判定証跡
 
