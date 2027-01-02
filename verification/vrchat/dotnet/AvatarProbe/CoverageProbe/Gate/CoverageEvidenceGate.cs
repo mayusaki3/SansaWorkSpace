@@ -80,8 +80,10 @@ namespace SansaWorkSpace.AvatarProbe.CoverageGate
                     DtdProcessing = DtdProcessing.Prohibit,
                     XmlResolver = null
                 });
-                var root = XDocument.Load(reader).Root;
-                if (root?.Name != TrxNamespace + "TestRun")
+                // Load rejects a rootless XML document before returning; the
+                // exception is handled as invalid test evidence below.
+                var root = XDocument.Load(reader).Root!;
+                if (root.Name != TrxNamespace + "TestRun")
                     return CoverageVerdictCode.InvalidTestEvidence;
 
                 var results = root.Elements(TrxNamespace + "Results").Single();
@@ -208,9 +210,11 @@ namespace SansaWorkSpace.AvatarProbe.CoverageGate
                     }
                 }
 
-                // The approved measured targets contain actual branches. A
-                // zero-denominator report cannot certify branch coverage.
-                if (totalLines == 0 || totalMethods == 0 || totalBranches == 0)
+                // A nonempty exact source set and the per-source/per-method
+                // line checks above guarantee positive line and method totals.
+                // The approved targets contain branches, but the preceding
+                // checks do not guarantee any branch points were reported.
+                if (totalBranches == 0)
                     return new CoverageVerdict(CoverageVerdictCode.InvalidCoverageEvidence);
 
                 var code = uncoveredLines == 0 && uncoveredBranches == 0 && uncoveredMethods == 0
