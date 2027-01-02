@@ -159,7 +159,9 @@
 - AV-01-GIT-03-T2-A-R1: 利用者提出ログで main からローカル develop を作成・origin/develop追跡設定、HEAD=5c536914fbb6292a6bd206fec1c718599cafd693、必須12項目PASS、コピー8対象が未追跡状態で保持されていることを確認。ブランチ修正PASS。T2-Aのコピー内容の一致と公開適否は未確認。次はT2-B（バックアップとのファイル単位SHA-256照合、公開候補の設定確認）を行う。
 - AV-01-GIT-03-T2-B: 利用者ログでコピー対象8項目計84ファイルのSHA-256一致（XR 8、XR.meta 1、SansaWorkSpace.meta 1、依存定義/ロック各1計3、Resolver 47、ProjectSettings 24）、Resolver 0.1.29を確認（B-01/B-02 PASS）。B-03ではPackageManagerSettings.asset 1行、ProjectSettings.asset 4行、UnityConnectSettings.asset 4行の計9行を公開適否確認候補として検出。設定値は未確認。検出自体は異常と扱わず、キーと値の分類のみを追加確認する。Git登録は未実施。
 - AV-01-GIT-03-T2-B-03-R1: 利用者提出ログで9候補を分類。ps4NPTitleSecret、metroCertificatePassword、cloudProjectId、organizationId の4項目はEMPTY。PackageManagerSettings.assetのm_Url、およびUnityConnectSettings.assetのm_EventOldUrl、m_EventUrl（2行）、m_ConfigUrlの5項目はUNITY_URL_CANDIDATE（Unityドメイン、ユーザー情報・クエリ・フラグメントなしの分類）。検出候補に非空の秘密情報・ローカルパスは報告されなかった。B-03の候補分類PASS。ただし検索・分類による限定的な確認であり、全ファイルの秘密情報不存在やURLの正当性を保証しない。
-- Windows環境の基礎ファイル準備、ブランチ修正、SHA-256照合、設定候補分類は完了。次はAV-01-GIT-03-T2-Cとして承認済み8対象のみをローカルでステージングし、84ファイルの追加と対象外ファイルの混入がないことを確認する。コミット・プッシュは確認後に行う。SDK復元、生成本体のコンパイル・テスト実行・100%カバレッジ判定は未実施。
+- AV-01-GIT-03-T2-C: 利用者提出ログでHEAD=3ce0bef9、承認済み84ファイルのSHA-256再照合、ステージング対象84件（Assets 10、Packages 50、ProjectSettings 24）、全件新規追加かつ許可対象のみを確認しPASS。58件のLF→CRLF警告あり。ログ末尾はページャー表示途中で最終PASS行なし、主要判定と追加一覧は確認済み。改行設定は変更していない。
+- AV-01-GIT-03-T2-D: 利用者提出ログで84ファイル新規追加、4,816行追加、developへコミット・プッシュ成功、ローカル/リモートHEAD=28dacd11d1f172b07bcf219b8861d6494a7fd1f4、作業ツリー変更なし、最終PASSを確認。GitHub developからvpm-manifest.jsonを取得し、Avatars/Base 3.6.1とResolver 0.1.29のロックを再確認。mainへのマージは行っていない。基礎ファイルのGit登録完了。
+- 次はAV-01-GIT-03-T3としてGit管理下のプロジェクトで依存SDK復元・テスト環境を整備する。先行テストのCore参照先が未実装のため、Unity Editor起動前にVPM CLIの利用可否を確認し、利用可能なら公式の vpm resolve project によるロック済み依存復元を試みる。SDK更新は行わない。参照: https://vcc.docs.vrchat.com/vpm/cli/ 。SDK復元・生成本体のコンパイル・テスト実行・100%カバレッジ判定と独立環境でのGEN-I-009は未実施。
 
 ## HLDocS 共通仕様成立判定証跡
 
