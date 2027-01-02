@@ -92,6 +92,19 @@ namespace SansaWorkSpace.AvatarProbe.Tests
             ExpectNoWrites();
         }
 
+        [Test]
+        [Description("GEN-U-003: failure while inspecting output is a preflight failure")]
+        public void GEN_U_003_ExistsFailure()
+        {
+            backend.Current = Old;
+            backend.Fault = "exists";
+            var result = Run(true);
+            Expect(result, GenerationCode.PreflightFailed);
+            Assert.That(result.Error, Does.Contain("exists"));
+            Assert.That(backend.Current, Is.EqualTo(Old));
+            ExpectNoWrites();
+        }
+
         [TestCase("old scene and meta")]
         [TestCase("")]
         [TestCase("incomplete")]
@@ -142,6 +155,21 @@ namespace SansaWorkSpace.AvatarProbe.Tests
             CollectionAssert.AreEqual(new[] { "preflight", "exists", "backup", "report" }, backend.Trace);
         }
 
+        [TestCase(null)]
+        [TestCase("")]
+        [TestCase(" ")]
+        [Description("GEN-U-007: backup must return a usable location before generation")]
+        public void GEN_U_007_MissingBackupPath(string path)
+        {
+            backend.Current = Old;
+            backend.BackupReturn = path;
+            var result = Run(true);
+            Expect(result, GenerationCode.BackupFailed);
+            Assert.That(result.Error, Is.Not.Null.And.Not.Empty);
+            Assert.That(backend.Current, Is.EqualTo(Old));
+            Assert.That(backend.Trace, Does.Not.Contain("generate"));
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         [Description("GEN-U-008: partial staging failure never commits")]
@@ -170,6 +198,22 @@ namespace SansaWorkSpace.AvatarProbe.Tests
             Assert.That(backend.Staged, Is.Null);
             Assert.That(backend.Trace, Does.Not.Contain("commit"));
             Assert.That(backend.Trace, Does.Contain("discard"));
+        }
+
+        [TestCase("generate", GenerationCode.GenerationFailed)]
+        [TestCase("validate", GenerationCode.ValidationFailed)]
+        [Description("GEN-U-008/009: cleanup failure retains old output and reports both errors")]
+        public void GEN_U_008_009_DiscardFailure(string fault, GenerationCode code)
+        {
+            backend.Current = Old;
+            backend.Fault = fault;
+            backend.FailDiscard = true;
+            var result = Run(true);
+            Expect(result, code);
+            Assert.That(result.Error, Does.Contain(fault).And.Contain("discard"));
+            Assert.That(backend.Current, Is.EqualTo(Old));
+            Assert.That(backend.BackupContents, Is.EqualTo(Old));
+            Assert.That(backend.Trace, Does.Not.Contain("commit"));
         }
 
         [TestCase(false)]
@@ -237,6 +281,16 @@ namespace SansaWorkSpace.AvatarProbe.Tests
             Assert.That(batch.Regenerate, Is.EqualTo(editor.Regenerate).And.EqualTo(regenerate));
         }
 
+        [TestCase(null)]
+        [TestCase("")]
+        [TestCase("AV02")]
+        [TestCase("../AV01")]
+        [Description("GEN-U-013: reject invalid editor profile requests")]
+        public void GEN_U_013_BadEditorProfile(string profile)
+        {
+            Assert.Throws<ArgumentException>(() => GenerationRequestParser.FromEditor(profile, false));
+        }
+
         [TestCaseSource(nameof(InvalidArguments))]
         [Description("GEN-U-013: reject missing, ambiguous and invalid batch arguments")]
         public void GEN_U_013_BadArgs(string[] args)
@@ -280,7 +334,8 @@ namespace SansaWorkSpace.AvatarProbe.Tests
             public readonly List<string> Trace = new List<string>();
             public readonly List<GenerationResult> Reports = new List<GenerationResult>();
             public string Current, Staged, BackupContents, Fault, PreflightError, RollbackBackup;
-            public bool FailRollback;
+            public bool FailRollback, FailDiscard;
+            public string BackupReturn = BackupPath;
 
             private void At(string operation, string output)
             {
@@ -305,6 +360,7 @@ namespace SansaWorkSpace.AvatarProbe.Tests
             public bool Exists(string output)
             {
                 At("exists", output);
+                FailIf("exists");
                 return Current != null;
             }
 
@@ -313,7 +369,7 @@ namespace SansaWorkSpace.AvatarProbe.Tests
                 At("backup", output);
                 FailIf("backup");
                 BackupContents = Current;
-                return BackupPath;
+                return BackupReturn;
             }
 
             public void Generate(string profileId, string output)
@@ -354,6 +410,8 @@ namespace SansaWorkSpace.AvatarProbe.Tests
             public void DiscardStaging(string output)
             {
                 At("discard", output);
+                if (FailDiscard)
+                    throw new InvalidOperationException("discard injected failure");
                 Staged = null;
             }
 

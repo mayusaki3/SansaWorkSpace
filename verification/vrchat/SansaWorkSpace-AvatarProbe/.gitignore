@@ -1,0 +1,23 @@
+# Unity-generated files and per-user settings. Keep Assets and their .meta files.
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uild/
+/[Bb]uilds/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/.vs/
+/*.csproj
+/*.sln
+/*.suo
+/*.user
+
+# Local test output; durable evidence belongs in the common backup root.
+/TestResults/
+/CodeCoverage/
+
+# SDK sample-derived scenes and staging files generated locally.
+/Assets/SansaWorkSpace/Generated/
+/Assets/SansaWorkSpace/Generated.meta

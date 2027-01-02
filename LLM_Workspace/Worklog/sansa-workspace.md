@@ -92,7 +92,7 @@
 
 ## 次工程
 
-- 要件定義: タブレットの割り当て、表示共有、操作権限、コピー＆ペースト、投影などの未確定事項を順に確認する。次はアバターギミック版の最優先技術検証（既存ワールドでの追加導入不要の画面共有）の第1段階の静止画共有に先立つ AV-01（外部PCからの単純な表示変更）の検証用Unity・VRChat SDK環境の準備（AV-01-E01）はPASS。AV-01-E02（検証用アバター準備）もPASS。AV-01-E03-A/B（板作成・マテリアル設定）は利用者報告により完了。Unity検証プロジェクトのGit管理準備 AV-01-GIT-01（現保存先確認・バックアップ）はログ上PASS。AV-01-GIT-02の管理方式はB案で確定。AV-01-GIT-03-Rの実行方式C案を確定。AV-01-GIT-03-Dの再生成方式C案を確定。AV-01-GIT-03-D2の検証項目別プロファイル方式C案を確定。AV-01-GIT-03-D3初回生成詳細設計を承認済み。AV-01-GIT-03-Tテストケースを利用者承認済み。先行テストコード（GEN-U-001〜014、GEN-I-001のシーン読込・GEN-I-002の構造検査）を登録。次はテストコードレビュー・実行環境構築および生成機能実装、Unityプロジェクト登録、復元確認の順で進める。登録・復元確認後、AV-01-E03-C（Animation設定）を再開し、確定した検証方式と合格基準に沿って具体的な設定・測定手順を確認する。本人向けPC作業や入力操作等の検証は後続とする。AV-02以降の検証方式・判定基準の詳細は未確定。Project Sansa掲載準備として公開用README（日英）を整備し main へマージ済み。利用者の確認を得て要件定義を再開した。READMEは現時点の構想・目標を紹介するもので、正式要件の確定や実装完了を意味しない。
+- 要件定義: タブレットの割り当て、表示共有、操作権限、コピー＆ペースト、投影などの未確定事項を順に確認する。次はアバターギミック版の最優先技術検証（既存ワールドでの追加導入不要の画面共有）の第1段階の静止画共有に先立つ AV-01（外部PCからの単純な表示変更）の検証用Unity・VRChat SDK環境の準備（AV-01-E01）はPASS。AV-01-E02（検証用アバター準備）もPASS。AV-01-E03-A/B（板作成・マテリアル設定）は利用者報告により完了。Unity検証プロジェクトのGit管理準備 AV-01-GIT-01（現保存先確認・バックアップ）はログ上PASS。AV-01-GIT-02の管理方式はB案で確定。AV-01-GIT-03-Rの実行方式C案を確定。AV-01-GIT-03-Dの再生成方式C案を確定。AV-01-GIT-03-D2の検証項目別プロファイル方式C案を確定。AV-01-GIT-03-D3初回生成詳細設計を承認済み。AV-01-GIT-03-Tテストケースを利用者承認済み。先行テストコード（GEN-U-001〜014、GEN-I-001のシーン読込・GEN-I-002の構造検査）を登録。T2で静的テストレビューとGit除外設定を整備。次はWindows上での基礎プロジェクト準備・公開適否確認、テスト実行環境構築、生成機能実装、Unityプロジェクト登録、復元確認の順で進める。登録・復元確認後、AV-01-E03-C（Animation設定）を再開し、確定した検証方式と合格基準に沿って具体的な設定・測定手順を確認する。本人向けPC作業や入力操作等の検証は後続とする。AV-02以降の検証方式・判定基準の詳細は未確定。Project Sansa掲載準備として公開用README（日英）を整備し main へマージ済み。利用者の確認を得て要件定義を再開した。READMEは現時点の構想・目標を紹介するもので、正式要件の確定や実装完了を意味しない。
 - 要件確定後、対応するHLDocS document_type別仕様・テンプレート・生成プロンプトを最新正本から取得し、正式な要件定義書を作成する。
 - 技術検証は要件を実現する手段の評価として実施し、構成・目的・判定基準を先に定義する。結果により手段を見直す場合は利用者の判断を得る。
 - 設計、テスト仕様（テスト番号付き、単体テストカバレッジ100%）、実装の順に進行する。
@@ -149,6 +149,13 @@
 - テストカテゴリ AvatarProbeUnit / AvatarProbeIntegration を分離する。
 - テスト用API契約（実装未作成）: namespace SansaWorkSpace.AvatarProbe.Core。GenerationRequest(string profileId, bool regenerate) は ProfileId/Regenerate を保持。GenerationRequestParser.FromEditor(string,bool) と FromArguments(string[]) で正規化。バッチ解析対象はUnity自身の引数を除く生成用引数（--profile AV01、任意の --regenerate）。未知・重複・欠落・不正プロファイルをArgumentExceptionで拒否。GenerationCoordinator(IGenerationBackend).Run(GenerationRequest) が GenerationResult（Code, OutputPath, BackupPath, Error）を返す。GenerationCode は Success, InvalidRequest, PreflightFailed, AlreadyExists, BackupFailed, GenerationFailed, ValidationFailed, CommitFailed, RollbackFailed。IGenerationBackend の契約はテストのFakeBackendを参照。処理失敗時はInvalidOperationException等を想定。Reportで結果を1回通知する。物理的なパス・競合・依存の検査は実バックエンドでも検証する。
 - 生成本体は未作成。SDKおよびUnityプロジェクトのコピーは未登録。テストコードは未コンパイル・未実行であり、合格数およびカバレッジは未測定。
+
+### AV-01-GIT-03-T2 テストコードレビュー・Git除外整備
+
+- 静的レビューでGEN-U-001〜014に対応するテストの存在と、GEN-I-001/002の部分自動化を確認した。GEN-U-003の出力存在確認失敗、GEN-U-007の空/欠落バックアップ先、GEN-U-008/009の作業領域後片付け失敗、GEN-U-013のEditor不正プロファイル拒否を追加した。存在確認例外は事前検査失敗として扱い、バックアップ先が利用不可の場合は生成を中止、後片付け失敗は主因と副因を両方報告し旧出力を保持するテスト補足。実ファイル・実パスの安全検査は別途結合試験で確認する。
+- プロジェクト直下.gitignoreとPackages/.gitignoreを登録。SDK本体、GeneratedとGenerated.meta、Unityキャッシュ・ローカル設定・テスト結果を除外し、公式VPMのResolver例外規則を維持する。
+- 隔離Git環境でgit check-ignoreを16項目確認（除外8、管理候補8）し全PASS。Windows実リポジトリのGEN-I-008および復元試験は未実施。
+- 次は利用者のWindows環境でGitHub取得先に検証用Unityプロジェクトの基礎ファイルを準備する。元バックアップを変更せず、SDKの復元可能性、ProjectSettingsの公開適否、Resolverの内容を確認する。まだ実ファイルを登録しない。生成本体が未作成のためコンパイル・テスト実行・100%カバレッジ判定は未実施。
 
 ## HLDocS 共通仕様成立判定証跡
 
